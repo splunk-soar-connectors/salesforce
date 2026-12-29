@@ -43,21 +43,15 @@ class UpdateTicketParams(Params):
         cef_types=["salesforce object id"],
     )
     subject: str | None = Param(description="Subject")
-    priority: str | None = Param(
-        description="Priority", value_list=["High", "Medium", "Low"]
-    )
+    priority: str | None = Param(description="Priority", value_list=["High", "Medium", "Low"])
     description: str | None = Param(description="Description")
     status: str | None = Param(
         description="Status", value_list=["New", "Working", "Escalated", "Closed"]
     )
-    field_values: str | None = Param(
-        description="JSON Object of Key-Value pairs to update"
-    )
+    field_values: str | None = Param(description="JSON Object of Key-Value pairs to update")
 
 
-def update_ticket(
-    params: UpdateTicketParams, soar: SOARClient, asset: Asset
-) -> ActionOutput:
+def update_ticket(params: UpdateTicketParams, soar: SOARClient, asset: Asset) -> ActionOutput:
     if params.field_values:
         try:
             field_values = json.loads(params.field_values)
@@ -77,9 +71,7 @@ def update_ticket(
         field_values.update(mapped_values)
 
     if not field_values:
-        raise ActionFailure(
-            "Please provide at least one optional parameter for updating the Case"
-        )
+        raise ActionFailure("Please provide at least one optional parameter for updating the Case")
 
     return update_object(
         UpdateObjectParams(

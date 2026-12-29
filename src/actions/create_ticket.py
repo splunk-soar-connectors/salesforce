@@ -40,25 +40,17 @@ class CreateTicketParams(Params):
         cef_types=["salesforce object id"],
     )
     subject: str | None = Param(description="Subject")
-    priority: str | None = Param(
-        description="Priority", value_list=["High", "Medium", "Low"]
-    )
+    priority: str | None = Param(description="Priority", value_list=["High", "Medium", "Low"])
     description: str | None = Param(description="Description")
-    field_values: str | None = Param(
-        description="JSON Object of Key-Value pairs to update"
-    )
+    field_values: str | None = Param(description="JSON Object of Key-Value pairs to update")
 
 
 class CreateTicketOutput(PermissiveActionOutput):
-    id: str = OutputField(
-        cef_types=["salesforce object id"], example_values=["5001I000002SfMMQA0"]
-    )
+    id: str = OutputField(cef_types=["salesforce object id"], example_values=["5001I000002SfMMQA0"])
     success: bool
 
 
-def create_ticket(
-    params: CreateTicketParams, soar: SOARClient, asset: Asset
-) -> CreateTicketOutput:
+def create_ticket(params: CreateTicketParams, soar: SOARClient, asset: Asset) -> CreateTicketOutput:
     if params.field_values:
         try:
             field_values = json.loads(params.field_values)

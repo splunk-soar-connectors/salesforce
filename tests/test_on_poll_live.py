@@ -52,9 +52,7 @@ def test_artifact_identifier_preserves_legacy_serialization(asset: Asset) -> Non
         "cef_types": {"Id": ["salesforce object id"]},
         "name": "Case",
     }
-    expected_identifier = hashlib.sha256(
-        json.dumps(legacy_artifact).encode()
-    ).hexdigest()
+    expected_identifier = hashlib.sha256(json.dumps(legacy_artifact).encode()).hexdigest()
 
     _, artifact = _record_to_items(
         asset,
@@ -153,9 +151,7 @@ def test_failed_record_offset_survives_poll_rollback_live(asset: Asset) -> None:
 
 
 @pytest.mark.live
-def test_poll_offset_limit_includes_recovery_guidance_live(
-    app: App, asset: Asset
-) -> None:
+def test_poll_offset_limit_includes_recovery_guidance_live(app: App, asset: Asset) -> None:
     backend = asset.ingest_state.backend
     original_state = backend.load_state() or {}
     offset = 10_000_000

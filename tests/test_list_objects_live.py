@@ -74,9 +74,7 @@ def test_list_objects_live(app: App, asset: Asset) -> None:
         summary = app.soar_client.get_summary()
         assert summary is not None
         assert summary.model_dump() == {"num_objects": 1}
-        assert app.soar_client.get_message() == (
-            "Successfully fetched a list of Account objects"
-        )
+        assert app.soar_client.get_message() == ("Successfully fetched a list of Account objects")
     finally:
         delete_object(
             DeleteObjectParams(sobject="Account", id=created.id),

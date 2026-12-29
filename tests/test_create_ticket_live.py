@@ -64,9 +64,7 @@ def test_create_ticket_live(app: App, asset: Asset) -> None:
         assert ticket.model_extra is not None
         assert ticket.model_extra["Subject"] == subject
         assert ticket.model_extra["Priority"] == "High"
-        assert ticket.model_extra["Description"] == (
-            "Created by the Salesforce SDK live test"
-        )
+        assert ticket.model_extra["Description"] == ("Created by the Salesforce SDK live test")
         assert ticket.model_extra["Origin"] == "Web"
     finally:
         token = get_access_token(asset)
@@ -77,9 +75,7 @@ def test_create_ticket_live(app: App, asset: Asset) -> None:
             auth=StaticTokenAuth(token),
             timeout=30.0,
         ) as client:
-            response = client.delete(
-                f"{latest_version.rstrip('/')}/sobjects/Case/{result.id}/"
-            )
+            response = client.delete(f"{latest_version.rstrip('/')}/sobjects/Case/{result.id}/")
             response.raise_for_status()
 
     with pytest.raises(ActionFailure, match="Error reading 'field_values'"):

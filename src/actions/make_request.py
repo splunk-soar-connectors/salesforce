@@ -25,9 +25,7 @@ from ..auth import SALESFORCE_DEFAULT_TIMEOUT, get_salesforce_client
 from ..state import get_latest_api_version
 
 
-MISSING_API_VERSION_ERROR = (
-    "Unable to retrieve API version. Has test connectivity been run?"
-)
+MISSING_API_VERSION_ERROR = "Unable to retrieve API version. Has test connectivity been run?"
 QueryValue = str | int | float | bool | None
 
 
@@ -63,9 +61,7 @@ def make_request(
     params: SalesforceMakeRequestParams, soar: SOARClient, asset: Asset
 ) -> MakeRequestOutput:
     latest_version = get_latest_api_version(asset)
-    if not isinstance(latest_version, str) or not latest_version.startswith(
-        "/services/data/"
-    ):
+    if not isinstance(latest_version, str) or not latest_version.startswith("/services/data/"):
         raise ActionFailure(MISSING_API_VERSION_ERROR)
 
     endpoint = f"{latest_version.rstrip('/')}/{params.endpoint.lstrip('/')}"
@@ -76,8 +72,7 @@ def make_request(
         except (json.JSONDecodeError, TypeError) as error:
             raise ActionFailure(f"Invalid JSON in headers: {error}") from error
         if not isinstance(parsed_headers, dict) or not all(
-            isinstance(key, str) and isinstance(value, str)
-            for key, value in parsed_headers.items()
+            isinstance(key, str) and isinstance(value, str) for key, value in parsed_headers.items()
         ):
             raise ActionFailure("Invalid JSON in headers: expected a string map")
         if any(key.lower() == "content-type" for key in parsed_headers):
@@ -109,11 +104,7 @@ def make_request(
     json_body: object | None = None
     if params.body:
         content_type = next(
-            (
-                value
-                for key, value in reversed(headers.items())
-                if key.lower() == "content-type"
-            ),
+            (value for key, value in reversed(headers.items()) if key.lower() == "content-type"),
             "",
         )
         if "json" in content_type.lower():

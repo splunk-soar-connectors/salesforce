@@ -22,12 +22,8 @@ from .webhooks.oauth import AUTHORIZATION_ERROR_STATE_KEY
 
 SALESFORCE_DEFAULT_TIMEOUT = 30.0
 API_VERSIONS_PATH = "/services/data/"
-INVALID_API_VERSIONS_ERROR = (
-    "Salesforce returned an empty or unexpected API versions response"
-)
-INVALID_LATEST_API_ERROR = (
-    "Salesforce API versions response is missing a valid latest API URL"
-)
+INVALID_API_VERSIONS_ERROR = "Salesforce returned an empty or unexpected API versions response"
+INVALID_LATEST_API_ERROR = "Salesforce API versions response is missing a valid latest API URL"
 MISSING_REFRESH_TOKEN_ERROR = (
     "Unable to retrieve refresh token. Maybe app scope is set incorrectly?"  # noqa: S105  # pragma: allowlist secret
 )

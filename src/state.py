@@ -80,9 +80,7 @@ def migrate_legacy_oauth_state(asset: Asset) -> None:
             asset.auth_state.asset_id,
         )
     except Exception as error:
-        raise ValueError(
-            "Unable to decrypt the legacy Salesforce refresh token"
-        ) from error
+        raise ValueError("Unable to decrypt the legacy Salesforce refresh token") from error
     if not refresh_token:
         raise ValueError("Legacy Salesforce refresh token is empty")
 
@@ -101,9 +99,7 @@ def migrate_legacy_oauth_state(asset: Asset) -> None:
             expires_at=0,
         )
     else:
-        oauth_state.token = oauth_state.token.model_copy(
-            update={"refresh_token": refresh_token}
-        )
+        oauth_state.token = oauth_state.token.model_copy(update={"refresh_token": refresh_token})
     oauth_state.client_id = asset.client_id
     auth_state["oauth"] = oauth_state.model_dump(mode="json", exclude_none=True)
     asset.auth_state.put_all(auth_state)
@@ -121,9 +117,7 @@ def get_latest_api_version(asset: Asset) -> object:
         return None
 
     latest_version = legacy_state[LATEST_VERSION_STATE_KEY]
-    if not isinstance(latest_version, str) or not latest_version.startswith(
-        "/services/data/"
-    ):
+    if not isinstance(latest_version, str) or not latest_version.startswith("/services/data/"):
         raise ValueError("Legacy Salesforce API version has an unexpected format")
 
     cache_state = asset.cache_state.get_all()
@@ -149,18 +143,13 @@ def migrate_legacy_ingest_state(asset: Asset) -> None:
     legacy_offset = legacy_state.get(POLL_OFFSET_STATE_KEY)
     legacy_salt = legacy_state.get(CONTAINER_SDI_SALT_STATE_KEY)
     candidate_salt = (
-        legacy_salt
-        if isinstance(legacy_salt, str) and legacy_salt
-        else secrets.token_urlsafe(32)
+        legacy_salt if isinstance(legacy_salt, str) and legacy_salt else secrets.token_urlsafe(32)
     )
 
     ingest_state = asset.ingest_state.get_all()
     migrated_keys: list[str] = []
     changed = False
-    if (
-        POLL_OFFSET_STATE_KEY not in ingest_state
-        and POLL_OFFSET_STATE_KEY in legacy_state
-    ):
+    if POLL_OFFSET_STATE_KEY not in ingest_state and POLL_OFFSET_STATE_KEY in legacy_state:
         ingest_state[POLL_OFFSET_STATE_KEY] = legacy_offset
         migrated_keys.append(POLL_OFFSET_STATE_KEY)
         changed = True

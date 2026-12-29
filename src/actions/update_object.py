@@ -26,14 +26,10 @@ from ..state import get_latest_api_version
 from .utils import salesforce_error_detail
 
 
-MISSING_API_VERSION_ERROR = (
-    "Unable to retrieve API version. Has test connectivity been run?"
-)
+MISSING_API_VERSION_ERROR = "Unable to retrieve API version. Has test connectivity been run?"
 
 
-def _request_salesforce_update(
-    client: httpx.Client, endpoint: str, field_values: object
-) -> None:
+def _request_salesforce_update(client: httpx.Client, endpoint: str, field_values: object) -> None:
     try:
         response = client.patch(endpoint, json=field_values)
         response.raise_for_status()
@@ -58,9 +54,7 @@ class UpdateObjectParams(Params):
         primary=True,
         cef_types=["salesforce object id"],
     )
-    field_values: str | None = Param(
-        description="JSON Object of Key-Value pairs to update"
-    )
+    field_values: str | None = Param(description="JSON Object of Key-Value pairs to update")
 
 
 class UpdateObjectSummary(ActionOutput):
@@ -69,9 +63,7 @@ class UpdateObjectSummary(ActionOutput):
     )
 
 
-def update_object(
-    params: UpdateObjectParams, soar: SOARClient, asset: Asset
-) -> ActionOutput:
+def update_object(params: UpdateObjectParams, soar: SOARClient, asset: Asset) -> ActionOutput:
     # The legacy manifest exposed this parameter as optional, but the action
     # rejected omitted values when parsing the JSON payload.
     if params.field_values is None:
@@ -83,18 +75,13 @@ def update_object(
         raise ActionFailure(f"Error reading 'field_values': {error}") from error
 
     for field_name, value in (("sobject", params.sobject), ("id", params.id)):
-        if (
-            any(character in value for character in ("/", "\\", "?", "#"))
-            or ".." in value
-        ):
+        if any(character in value for character in ("/", "\\", "?", "#")) or ".." in value:
             raise ActionFailure(
                 f"Invalid value for '{field_name}' parameter: must be a single Salesforce path segment"
             )
 
     latest_version = get_latest_api_version(asset)
-    if not isinstance(latest_version, str) or not latest_version.startswith(
-        "/services/data/"
-    ):
+    if not isinstance(latest_version, str) or not latest_version.startswith("/services/data/"):
         raise ActionFailure(MISSING_API_VERSION_ERROR)
 
     endpoint = (

@@ -57,9 +57,7 @@ def test_create_object_live(app: App, asset: Asset) -> None:
             auth=StaticTokenAuth(token),
             timeout=30.0,
         ) as client:
-            response = client.delete(
-                f"{latest_version.rstrip('/')}/sobjects/Account/{result.id}/"
-            )
+            response = client.delete(f"{latest_version.rstrip('/')}/sobjects/Account/{result.id}/")
             response.raise_for_status()
 
     with pytest.raises(ActionFailure, match="Error reading 'field_values'"):

@@ -25,9 +25,7 @@ from ..state import get_latest_api_version
 from .utils import salesforce_error_detail
 
 
-MISSING_API_VERSION_ERROR = (
-    "Unable to retrieve API version. Has test connectivity been run?"
-)
+MISSING_API_VERSION_ERROR = "Unable to retrieve API version. Has test connectivity been run?"
 
 
 def _request_salesforce_delete(client: httpx.Client, endpoint: str) -> None:
@@ -57,22 +55,15 @@ class DeleteObjectParams(Params):
     )
 
 
-def delete_object(
-    params: DeleteObjectParams, soar: SOARClient, asset: Asset
-) -> list[ActionOutput]:
+def delete_object(params: DeleteObjectParams, soar: SOARClient, asset: Asset) -> list[ActionOutput]:
     for field_name, value in (("sobject", params.sobject), ("id", params.id)):
-        if (
-            any(character in value for character in ("/", "\\", "?", "#"))
-            or ".." in value
-        ):
+        if any(character in value for character in ("/", "\\", "?", "#")) or ".." in value:
             raise ActionFailure(
                 f"Invalid value for '{field_name}' parameter: must be a single Salesforce path segment"
             )
 
     latest_version = get_latest_api_version(asset)
-    if not isinstance(latest_version, str) or not latest_version.startswith(
-        "/services/data/"
-    ):
+    if not isinstance(latest_version, str) or not latest_version.startswith("/services/data/"):
         raise ActionFailure(MISSING_API_VERSION_ERROR)
 
     endpoint = (

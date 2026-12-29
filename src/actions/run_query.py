@@ -29,9 +29,7 @@ from ..state import get_latest_api_version
 from .utils import request_salesforce_json
 
 
-MISSING_API_VERSION_ERROR = (
-    "Unable to retrieve API version. Has test connectivity been run?"
-)
+MISSING_API_VERSION_ERROR = "Unable to retrieve API version. Has test connectivity been run?"
 INVALID_RESPONSE_ERROR = "Salesforce returned an unexpected query response"
 
 
@@ -76,9 +74,7 @@ def query_failure_result(
 
 def run_query(params: RunQueryParams, soar: SOARClient, asset: Asset):
     latest_version = get_latest_api_version(asset)
-    if not isinstance(latest_version, str) or not latest_version.startswith(
-        "/services/data/"
-    ):
+    if not isinstance(latest_version, str) or not latest_version.startswith("/services/data/"):
         raise ActionFailure(MISSING_API_VERSION_ERROR)
 
     endpoint = f"{latest_version.rstrip('/')}/{quote(params.endpoint, safe='')}/"

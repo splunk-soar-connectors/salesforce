@@ -85,9 +85,7 @@ def test_update_object_live(app: App, asset: Asset) -> None:
 
 
 @pytest.mark.live
-def test_update_object_rejects_omitted_optional_field_values_live(
-    app: App, asset: Asset
-) -> None:
+def test_update_object_rejects_omitted_optional_field_values_live(app: App, asset: Asset) -> None:
     assert UpdateObjectParams._to_json_schema()["field_values"]["required"] is False
 
     with pytest.raises(ActionFailure) as exc_info:
@@ -97,6 +95,4 @@ def test_update_object_rejects_omitted_optional_field_values_live(
             asset,
         )
 
-    assert exc_info.value.message == (
-        "Error reading 'field_values': expected a JSON object"
-    )
+    assert exc_info.value.message == ("Error reading 'field_values': expected a JSON object")

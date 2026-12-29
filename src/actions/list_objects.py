@@ -29,9 +29,7 @@ from ..state import get_latest_api_version
 from .utils import request_salesforce_json
 
 
-MISSING_API_VERSION_ERROR = (
-    "Unable to retrieve API version. Has test connectivity been run?"
-)
+MISSING_API_VERSION_ERROR = "Unable to retrieve API version. Has test connectivity been run?"
 INVALID_RESPONSE_ERROR = "Salesforce returned an unexpected list objects response"
 MAX_PAGE_SIZE = 2000
 
@@ -126,15 +124,10 @@ def list_objects(
     params: ListObjectsParams, soar: SOARClient, asset: Asset
 ) -> list[ListObjectsOutput]:
     latest_version = get_latest_api_version(asset)
-    if not isinstance(latest_version, str) or not latest_version.startswith(
-        "/services/data/"
-    ):
+    if not isinstance(latest_version, str) or not latest_version.startswith("/services/data/"):
         raise ActionFailure(MISSING_API_VERSION_ERROR)
 
-    endpoint = (
-        f"{latest_version.rstrip('/')}/sobjects/"
-        f"{quote(params.sobject, safe='')}/listviews/"
-    )
+    endpoint = f"{latest_version.rstrip('/')}/sobjects/{quote(params.sobject, safe='')}/listviews/"
     view_names: list[str] = []
     results_url: str | None = None
 
@@ -179,9 +172,7 @@ def list_objects(
             soar.set_message("Listed the valid view names")
             return []
 
-        limit = _validate_integer(
-            params.limit if params.limit is not None else 25, "limit"
-        )
+        limit = _validate_integer(params.limit if params.limit is not None else 25, "limit")
         offset = _validate_integer(
             params.offset if params.offset is not None else 0,
             "offset",

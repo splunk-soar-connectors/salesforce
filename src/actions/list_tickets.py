@@ -94,9 +94,7 @@ class RecordtypeidOutput(ActionOutput):
 
 
 class StatusOutput(ActionOutput):
-    value: str | None = OutputField(
-        example_values=["In-Progress"], column_name="Status"
-    )
+    value: str | None = OutputField(example_values=["In-Progress"], column_name="Status")
 
 
 class SubjectOutput(ActionOutput):

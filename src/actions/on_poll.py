@@ -36,15 +36,9 @@ from ..state import (
 from .utils import request_salesforce_json
 
 
-MISSING_API_VERSION_ERROR = (
-    "Unable to retrieve API version. Has test connectivity been run?"
-)
-INVALID_LIST_RESPONSE_ERROR = (
-    "Salesforce returned an unexpected polling list-view response"
-)
-INVALID_BATCH_RESPONSE_ERROR = (
-    "Salesforce returned an unexpected polling batch response"
-)
+MISSING_API_VERSION_ERROR = "Unable to retrieve API version. Has test connectivity been run?"
+INVALID_LIST_RESPONSE_ERROR = "Salesforce returned an unexpected polling list-view response"
+INVALID_BATCH_RESPONSE_ERROR = "Salesforce returned an unexpected polling batch response"
 MAX_OBJECTS_PER_PAGE = 2000
 MAX_PAGES_PER_POLL = 100
 BATCH_SIZE = 25
@@ -110,9 +104,7 @@ def is_manual_poll(params: OnPollParams) -> bool:
 def _strip_format_controls(value: object) -> object:
     if not isinstance(value, str):
         return value
-    return "".join(
-        character for character in value if unicodedata.category(character) != "Cf"
-    )
+    return "".join(character for character in value if unicodedata.category(character) != "Cf")
 
 
 def _extract_record_id(record: object) -> str | None:
@@ -148,13 +140,9 @@ def _parse_cef_name_map(asset: Asset) -> dict[str, str]:
         raise ActionFailure("cef_name_map must be a JSON object")
     for key, value in mapping.items():
         if not isinstance(key, str) or not isinstance(value, str):
-            raise ActionFailure(
-                "cef_name_map must contain non-empty string keys and values"
-            )
+            raise ActionFailure("cef_name_map must contain non-empty string keys and values")
         if not key.strip() or not value.strip():
-            raise ActionFailure(
-                "cef_name_map must contain non-empty string keys and values"
-            )
+            raise ActionFailure("cef_name_map must contain non-empty string keys and values")
     return mapping
 
 
@@ -182,9 +170,7 @@ def _poll_list_view(
                 )
             except ActionFailure as error:
                 error_message = str(error)
-                if any(
-                    marker in error_message for marker in OFFSET_LIMIT_ERROR_MARKERS
-                ):
+                if any(marker in error_message for marker in OFFSET_LIMIT_ERROR_MARKERS):
                     if records:
                         return offset, records
                     raise ActionFailure(
@@ -192,9 +178,7 @@ def _poll_list_view(
                         "reset the asset polling state to resume ingestion"
                     ) from error
                 if "The requested resource does not exist" in error_message:
-                    raise ActionFailure(
-                        "No listview with that specified name was found"
-                    ) from error
+                    raise ActionFailure("No listview with that specified name was found") from error
                 raise
 
             page_records = page.get("records")
@@ -331,9 +315,7 @@ def _record_to_items(
     )
 
 
-def on_poll(
-    params: OnPollParams, soar: SOARClient, asset: Asset
-) -> Iterator[Container | Artifact]:
+def on_poll(params: OnPollParams, soar: SOARClient, asset: Asset) -> Iterator[Container | Artifact]:
     del soar
     migrate_legacy_ingest_state(asset)
     sobject = asset.poll_sobject or "Case"
@@ -342,9 +324,7 @@ def on_poll(
         raise ActionFailure("Error: Must specify poll_view_name")
 
     latest_version = get_latest_api_version(asset)
-    if not isinstance(latest_version, str) or not latest_version.startswith(
-        "/services/data/"
-    ):
+    if not isinstance(latest_version, str) or not latest_version.startswith("/services/data/"):
         raise ActionFailure(MISSING_API_VERSION_ERROR)
 
     cef_name_map = _parse_cef_name_map(asset)
@@ -418,6 +398,5 @@ def on_poll(
 
     if failed_indices:
         raise ActionFailure(
-            f"{len(failed_indices)} record(s) failed to ingest; "
-            "the failed records will be retried"
+            f"{len(failed_indices)} record(s) failed to ingest; the failed records will be retried"
         )

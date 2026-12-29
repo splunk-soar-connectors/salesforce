@@ -23,6 +23,4 @@ def test_list_objects_summary_exposes_sdk_output_examples():
 
 def test_list_objects_summary_omits_unset_branch():
     assert ListObjectsSummary(num_objects=3).model_dump() == {"num_objects": 3}
-    assert ListObjectsSummary(view_names=["MyCases"]).model_dump() == {
-        "view_names": ["MyCases"]
-    }
+    assert ListObjectsSummary(view_names=["MyCases"]).model_dump() == {"view_names": ["MyCases"]}

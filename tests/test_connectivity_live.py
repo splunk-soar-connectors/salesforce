@@ -89,9 +89,7 @@ def test_migrate_legacy_state_lazily_live(asset: Asset) -> None:
         legacy_state.pop("auth", None)
         legacy_state.pop("cache", None)
         legacy_state.pop("ingest", None)
-        legacy_state["refresh_token"] = encrypt(
-            legacy_refresh_token, asset.auth_state.asset_id
-        )
+        legacy_state["refresh_token"] = encrypt(legacy_refresh_token, asset.auth_state.asset_id)
         legacy_state["latest_version"] = legacy_latest_version
         legacy_state["cur_offset"] = legacy_offset
         legacy_state["container_source_data_identifier_salt"] = legacy_salt
@@ -114,9 +112,7 @@ def test_migrate_legacy_state_lazily_live(asset: Asset) -> None:
 
         migrate_legacy_ingest_state(asset)
         assert asset.ingest_state["cur_offset"] == legacy_offset
-        assert (
-            asset.ingest_state["container_source_data_identifier_salt"] == legacy_salt
-        )
+        assert asset.ingest_state["container_source_data_identifier_salt"] == legacy_salt
         migrated_state = backend.load_state() or {}
         for key in (
             "refresh_token",
@@ -188,9 +184,7 @@ def test_legacy_refresh_token_augments_access_only_sdk_state_live(
 
     try:
         legacy_state = dict(original_state)
-        legacy_state["refresh_token"] = encrypt(
-            "legacy-refresh-token", asset.auth_state.asset_id
-        )
+        legacy_state["refresh_token"] = encrypt("legacy-refresh-token", asset.auth_state.asset_id)
         backend.save_state(legacy_state)
 
         access_only_token = OAuthToken(
@@ -236,9 +230,7 @@ def test_migrate_legacy_ingest_state_survives_transaction_rollback_live(
         asset.ingest_state.rollback()
 
         assert asset.ingest_state["cur_offset"] == 137
-        assert (
-            asset.ingest_state["container_source_data_identifier_salt"] == "legacy-salt"
-        )
+        assert asset.ingest_state["container_source_data_identifier_salt"] == "legacy-salt"
         migrated_state = backend.load_state() or {}
         assert migrated_state["cur_offset"] == 137
         assert migrated_state["container_source_data_identifier_salt"] == "legacy-salt"

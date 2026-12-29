@@ -63,9 +63,7 @@ def test_list_tickets_live(app: App, asset: Asset) -> None:
         )
         assert len(result) == 1
         assert result[0].columns.Id.value
-        assert app.soar_client.get_message() == (
-            "Successfully fetched a list of Case objects"
-        )
+        assert app.soar_client.get_message() == ("Successfully fetched a list of Case objects")
     finally:
         delete_ticket(
             DeleteTicketParams(id=created.id),

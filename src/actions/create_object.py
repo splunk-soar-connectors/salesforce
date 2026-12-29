@@ -25,9 +25,7 @@ from ..state import get_latest_api_version
 from .utils import request_salesforce_json
 
 
-MISSING_API_VERSION_ERROR = (
-    "Unable to retrieve API version. Has test connectivity been run?"
-)
+MISSING_API_VERSION_ERROR = "Unable to retrieve API version. Has test connectivity been run?"
 INVALID_RESPONSE_ERROR = "Salesforce returned an unexpected create object response"
 
 
@@ -42,9 +40,7 @@ class CreateObjectParams(Params):
 
 
 class CreateObjectOutput(PermissiveActionOutput):
-    id: str = OutputField(
-        cef_types=["salesforce object id"], example_values=["5001I000002SfMMQA0"]
-    )
+    id: str = OutputField(cef_types=["salesforce object id"], example_values=["5001I000002SfMMQA0"])
     success: bool
 
 
@@ -56,9 +52,7 @@ class CreateObjectSummary(ActionOutput):
     )
 
 
-def create_object(
-    params: CreateObjectParams, soar: SOARClient, asset: Asset
-) -> CreateObjectOutput:
+def create_object(params: CreateObjectParams, soar: SOARClient, asset: Asset) -> CreateObjectOutput:
     try:
         field_values = json.loads(params.field_values)
     except (TypeError, ValueError) as error:
@@ -73,14 +67,10 @@ def create_object(
         )
 
     latest_version = get_latest_api_version(asset)
-    if not isinstance(latest_version, str) or not latest_version.startswith(
-        "/services/data/"
-    ):
+    if not isinstance(latest_version, str) or not latest_version.startswith("/services/data/"):
         raise ActionFailure(MISSING_API_VERSION_ERROR)
 
-    endpoint = (
-        f"{latest_version.rstrip('/')}/sobjects/{quote(params.sobject, safe='')}/"
-    )
+    endpoint = f"{latest_version.rstrip('/')}/sobjects/{quote(params.sobject, safe='')}/"
 
     with get_salesforce_client(asset) as client:
         response_data = request_salesforce_json(

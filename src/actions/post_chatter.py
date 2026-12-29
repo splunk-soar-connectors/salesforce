@@ -32,9 +32,7 @@ class PostChatterParams(Params):
 
 
 class PostChatterOutput(PermissiveActionOutput):
-    id: str = OutputField(
-        cef_types=["salesforce object id"], example_values=["0D51I00000Jw1tnSAB"]
-    )
+    id: str = OutputField(cef_types=["salesforce object id"], example_values=["0D51I00000Jw1tnSAB"])
     success: bool
 
 
@@ -46,9 +44,7 @@ class PostChatterSummary(ActionOutput):
     )
 
 
-def post_chatter(
-    params: PostChatterParams, soar: SOARClient, asset: Asset
-) -> PostChatterOutput:
+def post_chatter(params: PostChatterParams, soar: SOARClient, asset: Asset) -> PostChatterOutput:
     result = create_object(
         CreateObjectParams(
             sobject="FeedItem",

@@ -53,9 +53,7 @@ INVALID_MY_DOMAIN_ERROR = (
     "My Domain URL must be your Salesforce Current My Domain URL ending in "
     ".my.salesforce.com. Copy only the hostname or HTTPS URL."
 )
-UNTRUSTED_INSTANCE_ERROR = (
-    "OAuth token response returned an untrusted Salesforce instance URL"
-)
+UNTRUSTED_INSTANCE_ERROR = "OAuth token response returned an untrusted Salesforce instance URL"
 
 
 class AuthMode(StrEnum):
@@ -174,9 +172,7 @@ def get_token_instance_origin(
 
 def get_instance_origin(asset: Asset, token: OAuthToken) -> str:
     fallback_url = (
-        normalize_my_domain_url(asset.domain_url)
-        if asset.use_client_credentials
-        else None
+        normalize_my_domain_url(asset.domain_url) if asset.use_client_credentials else None
     )
     return get_token_instance_origin(token, fallback_url=fallback_url)
 

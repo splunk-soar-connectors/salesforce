@@ -35,9 +35,7 @@ class AttributesOutput(ActionOutput):
 
 
 class GetTicketOutput(PermissiveActionOutput):
-    Subject: str | None = OutputField(
-        example_values=["Case Subject"], column_name="Subject"
-    )
+    Subject: str | None = OutputField(example_values=["Case Subject"], column_name="Subject")
     Description: str | None = OutputField(
         example_values=["Case Description"], column_name="Description"
     )
@@ -57,9 +55,7 @@ class GetTicketOutput(PermissiveActionOutput):
     AssetId: str | None = None
     CaseNumber: str | None = OutputField(example_values=["00001030"])
     Case_Open_minutes__c: float | None = OutputField(example_values=[4218])
-    ClosedDate: str | None = OutputField(
-        example_values=["2019-06-25T18:59:51.000+0000"]
-    )
+    ClosedDate: str | None = OutputField(example_values=["2019-06-25T18:59:51.000+0000"])
     Closed_Time_Days__c: str | None = None
     ContactEmail: str | None = OutputField(example_values=["test@example.com"])
     ContactFax: str | None = OutputField(example_values=["(1) 234 567"])
@@ -69,9 +65,7 @@ class GetTicketOutput(PermissiveActionOutput):
     )
     ContactMobile: str | None = OutputField(example_values=["(1) 222 333"])
     ContactPhone: str | None = OutputField(example_values=["(1) 33 444"])
-    CreatedDate: str | None = OutputField(
-        example_values=["2017-12-01T21:32:33.000+0000"]
-    )
+    CreatedDate: str | None = OutputField(example_values=["2017-12-01T21:32:33.000+0000"])
     Customer_Impacting__c: str | None = None
     Date_Reviewed__c: str | None = None
     Days_Open__c: float | None = OutputField(example_values=[3])
@@ -79,9 +73,7 @@ class GetTicketOutput(PermissiveActionOutput):
     Discovery_Time_Hours__c: str | None = None
     EngineeringReqNumber__c: str | None = OutputField(example_values=["765810"])
     Executive_Summary__c: str | None = None
-    Id: str = OutputField(
-        cef_types=["salesforce object id"], example_values=["5001I000002SfMMQA0"]
-    )
+    Id: str = OutputField(cef_types=["salesforce object id"], example_values=["5001I000002SfMMQA0"])
     Impact_Summary__c: str | None = None
     Impacted_Environment__c: str | None = None
     Incident_Category__c: str | None = None
@@ -101,12 +93,8 @@ class GetTicketOutput(PermissiveActionOutput):
         cef_types=["salesforce object id"],
         example_values=["0051I000000PRsCQAW"],
     )
-    LastReferencedDate: str | None = OutputField(
-        example_values=["2017-12-01T21:33:05.000+0000"]
-    )
-    LastViewedDate: str | None = OutputField(
-        example_values=["2017-12-01T21:33:05.000+0000"]
-    )
+    LastReferencedDate: str | None = OutputField(example_values=["2017-12-01T21:33:05.000+0000"])
+    LastViewedDate: str | None = OutputField(example_values=["2017-12-01T21:33:05.000+0000"])
     Origin: str | None = None
     OwnerId: str | None = OutputField(
         cef_types=["salesforce object id"],
@@ -134,16 +122,12 @@ class GetTicketOutput(PermissiveActionOutput):
     SuppliedEmail: str | None = None
     SuppliedName: str | None = None
     SuppliedPhone: str | None = None
-    SystemModstamp: str | None = OutputField(
-        example_values=["2017-12-02T11:18:29.000+0000"]
-    )
+    SystemModstamp: str | None = OutputField(example_values=["2017-12-02T11:18:29.000+0000"])
     Type: str | None = OutputField(example_values=["Electrical"])
     attributes: AttributesOutput | None = None
 
 
-def get_ticket(
-    params: GetTicketParams, soar: SOARClient, asset: Asset
-) -> GetTicketOutput:
+def get_ticket(params: GetTicketParams, soar: SOARClient, asset: Asset) -> GetTicketOutput:
     record = get_object(
         GetObjectParams(sobject="Case", id=params.id),
         soar,

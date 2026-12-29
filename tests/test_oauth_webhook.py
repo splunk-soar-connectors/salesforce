@@ -40,9 +40,7 @@ def _asset_with_pending_oauth_session(state: str) -> Asset:
             state=state,
         )
     )
-    asset.auth_state.put_all(
-        {"oauth": oauth_state.model_dump(mode="json", exclude_none=True)}
-    )
+    asset.auth_state.put_all({"oauth": oauth_state.model_dump(mode="json", exclude_none=True)})
     return asset
 
 

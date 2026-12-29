@@ -27,10 +27,7 @@ from src.test_connectivity import run_test_connectivity
 @pytest.mark.live
 def test_make_request_live(app: App, asset: Asset) -> None:
     assert (
-        SalesforceMakeRequestParams(
-            http_method="GET", endpoint="/sobjects/Case"
-        ).verify_ssl
-        is True
+        SalesforceMakeRequestParams(http_method="GET", endpoint="/sobjects/Case").verify_ssl is True
     )
     assert (
         SalesforceMakeRequestParams(
