@@ -21,7 +21,6 @@ from soar_sdk.params import Param, Params
 from ..asset import Asset
 from .update_object import UpdateObjectParams, update_object
 
-
 CASE_FIELD_MAP = {
     "parent_case_id": "ParentId",
     "subject": "Subject",

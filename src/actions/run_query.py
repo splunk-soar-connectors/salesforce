@@ -28,7 +28,6 @@ from ..auth import get_salesforce_client
 from ..state import get_latest_api_version
 from .utils import request_salesforce_json
 
-
 MISSING_API_VERSION_ERROR = "Unable to retrieve API version. Has test connectivity been run?"
 INVALID_RESPONSE_ERROR = "Salesforce returned an unexpected query response"
 

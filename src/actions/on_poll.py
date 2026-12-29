@@ -35,7 +35,6 @@ from ..state import (
 )
 from .utils import request_salesforce_json
 
-
 MISSING_API_VERSION_ERROR = "Unable to retrieve API version. Has test connectivity been run?"
 INVALID_LIST_RESPONSE_ERROR = "Salesforce returned an unexpected polling list-view response"
 INVALID_BATCH_RESPONSE_ERROR = "Salesforce returned an unexpected polling batch response"

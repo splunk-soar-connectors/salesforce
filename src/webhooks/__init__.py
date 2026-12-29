@@ -16,7 +16,6 @@ from soar_sdk.app import App
 from .health import health_check
 from .oauth import OAUTH_CALLBACK_ROUTE, oauth_callback
 
-
 HEALTH_ROUTE = "health"
 
 

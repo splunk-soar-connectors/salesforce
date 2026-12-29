@@ -24,7 +24,6 @@ from ..asset import Asset
 from ..auth import SALESFORCE_DEFAULT_TIMEOUT, get_salesforce_client
 from ..state import get_latest_api_version
 
-
 MISSING_API_VERSION_ERROR = "Unable to retrieve API version. Has test connectivity been run?"
 QueryValue = str | int | float | bool | None
 

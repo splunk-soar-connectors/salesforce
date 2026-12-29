@@ -17,7 +17,6 @@ from pathlib import Path
 import pytest
 from dotenv import load_dotenv
 
-
 ENV_FILE = Path(__file__).resolve().parents[1] / ".env"
 REQUIRED_ENV_KEYS = ("client_id", "client_secret", "domain_url")
 

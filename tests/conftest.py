@@ -20,7 +20,6 @@ from src.asset import Asset
 
 from .config import RedactedTestConfig, load_test_config
 
-
 APP_ID = "6c1316b0-88a7-4864-b684-3170f6c455be"
 
 

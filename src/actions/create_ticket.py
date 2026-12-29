@@ -24,7 +24,6 @@ from .create_object import (
     create_object,
 )
 
-
 CASE_FIELD_MAP = {
     "parent_case_id": "ParentId",
     "subject": "Subject",

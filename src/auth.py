@@ -16,6 +16,7 @@ from enum import StrEnum
 from urllib.parse import urlparse
 
 import httpx
+from soar_sdk.asset_state import AssetState
 from soar_sdk.auth import (
     AuthorizationCodeFlow,
     ClientCredentialsFlow,
@@ -26,11 +27,9 @@ from soar_sdk.auth import (
 )
 from soar_sdk.auth.client import SOARAssetOAuthClient
 from soar_sdk.auth.models import OAuthState
-from soar_sdk.asset_state import AssetState
 
 from .asset import Asset
 from .state import migrate_legacy_oauth_state
-
 
 SALESFORCE_LOGIN_ORIGIN = "https://login.salesforce.com"
 SALESFORCE_TEST_LOGIN_ORIGIN = "https://test.salesforce.com"

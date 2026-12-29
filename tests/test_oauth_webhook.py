@@ -19,7 +19,6 @@ from src.app import create_salesforce_connector_app
 from src.asset import Asset
 from src.webhooks.oauth import AUTHORIZATION_ERROR_STATE_KEY, oauth_callback
 
-
 APP_ID = "6c1316b0-88a7-4864-b684-3170f6c455be"
 
 

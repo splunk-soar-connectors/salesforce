@@ -21,7 +21,6 @@ from soar_sdk.crypto import decrypt
 
 from .asset import Asset
 
-
 LEGACY_REFRESH_TOKEN_STATE_KEY = "refresh_token"  # noqa: S105  # pragma: allowlist secret
 LATEST_VERSION_STATE_KEY = "latest_version"
 POLL_OFFSET_STATE_KEY = "cur_offset"

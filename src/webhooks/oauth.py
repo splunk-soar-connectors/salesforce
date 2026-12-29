@@ -18,7 +18,6 @@ from soar_sdk.webhooks.models import WebhookRequest, WebhookResponse
 
 from ..auth import get_oauth_client
 
-
 OAUTH_CALLBACK_ROUTE = "start_oauth"
 AUTHORIZATION_ERROR_STATE_KEY = "authorization_error"
 MAX_AUTHORIZATION_ERROR_LENGTH = 1_000

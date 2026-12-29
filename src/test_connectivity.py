@@ -19,7 +19,6 @@ from .asset import Asset
 from .auth import get_auth_flow, get_instance_origin, store_token
 from .webhooks.oauth import AUTHORIZATION_ERROR_STATE_KEY
 
-
 SALESFORCE_DEFAULT_TIMEOUT = 30.0
 API_VERSIONS_PATH = "/services/data/"
 INVALID_API_VERSIONS_ERROR = "Salesforce returned an empty or unexpected API versions response"

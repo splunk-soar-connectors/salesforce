@@ -15,8 +15,8 @@ from soar_sdk.abstract import SOARClient
 from soar_sdk.app import App
 from soar_sdk.logging import getLogger
 
-from .asset import Asset
 from .actions import register_actions
+from .asset import Asset
 from .test_connectivity import run_test_connectivity
 from .webhooks import OAUTH_CALLBACK_ROUTE, register_webhooks
 
